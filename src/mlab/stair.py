@@ -1,0 +1,80 @@
+import math, random
+
+
+# staircase class
+class Stair:
+
+    def __init__(self, up=1, down=3, initlevel=1, step=1.5):
+        self.countLimits = [up, down]
+        self.initlevel = initlevel
+        self.levelk = 0
+        self.step = step
+        self.count = [0, 0]
+
+    def stim(self):
+        return self.initlevel * (self.step**self.levelk)
+
+    def response(self, correct):
+
+        self.count[correct] += 1
+
+        if self.count[0] >= self.countLimits[0]:
+            self.levelk += 1
+            self.count = [0, 0]
+
+        elif self.count[1] >= self.countLimits[1]:
+            self.levelk -= 1
+            self.count = [0, 0]
+
+    def __repr__(self):
+        return f'Stair(level={self.stim()}, levelk={self.levelk}, countlimits={self.countLimits}, count={self.count})'
+
+# # staircase class
+# class Stair:
+#
+#     def __init__(self, up=1, down=3, levels=list(range(10))):
+#         self.countLimits = [up, down]
+#         self.levels = levels
+#         self.count = [0, 0]
+#         self.levelk = round(len(levels)/2)
+#
+#     def stim(self):
+#         return self.levels[self.levelk]
+#
+#     def response(self, correct):
+#
+#         self.count[correct] += 1
+#
+#         if self.count[0] >= self.countLimits[0]:
+#             self.levelk = min( self.levelk+1, len(self.levels)-1 )
+#             self.count = [0, 0]
+#
+#         elif self.count[1] >= self.countLimits[1]:
+#             self.levelk = max( self.levelk-1, 0 )
+#             self.count = [0, 0]
+#
+#     def __repr__(self):
+#         return f'Stair(countlimits={self.countLimits}, levels={self.levels}, count={self.count}, levelk={self.levelk})'
+
+# staircase holder class
+class StairHolder:
+    
+    def __init__(self):
+        self.stairlist = []
+        self.stairk = None
+    
+    def add(self, stair):
+        self.stairlist.append(stair)
+    
+    def stim(self):
+        self.stairk = random.randint(0,len(self.stairlist)-1)
+        return self.stairlist[self.stairk].stim()
+    
+    def response(self, correct):
+        self.stairlist[self.stairk].response(correct)
+    
+    def __repr__(self):
+        s = f'StairHandler(stairk={self.stairk})\n'
+        for x in self.stairlist:
+            s += f'  {x}\n'
+        return s
