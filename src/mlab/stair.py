@@ -1,60 +1,54 @@
 import math, random
-
+import numpy as np
 
 # staircase class
 class Stair:
+    
+    def __init__(self, up=1, down=3, step=None, levels=None, initlevel=None):
+        # - can specify staircase using either (step, initlevel) or (levels, initlevel)
+        # - could add option to specify minimum and maximum stimulus level
 
-    def __init__(self, up=1, down=3, initlevel=1, step=1.5):
         self.countLimits = [up, down]
-        self.initlevel = initlevel
-        self.levelk = 0
-        self.step = step
         self.count = [0, 0]
 
+        if levels:
+            self.levels = levels
+            if self.initlevel:
+                self.levelk = np.argmin(np.abs(self.levels-self.initlevel))
+            else:
+                self.levelk = round(len(levels)/2)
+            self.initlevel = None
+            self.step = None
+        else:
+            self.step = step if step else 1.2
+            self.initlevel = initlevel if initlevel else 1.0
+            self.levelk = 0
+            self.levels = None
+
     def stim(self):
-        return self.initlevel * (self.step**self.levelk)
-
+        return self.levels[self.levelk] if self.levels else self.initlevel*(self.step**self.levelk)
+    
     def response(self, correct):
-
+        
         self.count[correct] += 1
-
+        
         if self.count[0] >= self.countLimits[0]:
             self.levelk += 1
+            if self.levels:
+                self.levelk = min(self.levelk, len(self.levels)-1)
             self.count = [0, 0]
-
+            
         elif self.count[1] >= self.countLimits[1]:
             self.levelk -= 1
+            if self.levels:
+                self.levelk = max(self.levelk, 0)
             self.count = [0, 0]
-
+    
     def __repr__(self):
-        return f'Stair(level={self.stim()}, levelk={self.levelk}, countlimits={self.countLimits}, count={self.count})'
-
-# # staircase class
-# class Stair:
-#
-#     def __init__(self, up=1, down=3, levels=list(range(10))):
-#         self.countLimits = [up, down]
-#         self.levels = levels
-#         self.count = [0, 0]
-#         self.levelk = round(len(levels)/2)
-#
-#     def stim(self):
-#         return self.levels[self.levelk]
-#
-#     def response(self, correct):
-#
-#         self.count[correct] += 1
-#
-#         if self.count[0] >= self.countLimits[0]:
-#             self.levelk = min( self.levelk+1, len(self.levels)-1 )
-#             self.count = [0, 0]
-#
-#         elif self.count[1] >= self.countLimits[1]:
-#             self.levelk = max( self.levelk-1, 0 )
-#             self.count = [0, 0]
-#
-#     def __repr__(self):
-#         return f'Stair(countlimits={self.countLimits}, levels={self.levels}, count={self.count}, levelk={self.levelk})'
+        if self.levels:
+            return f'Stair(countlimits={self.countLimits}, count={self.count}, levels={self.levels}, levelk={self.levelk})'
+        else:
+            return f'Stair(countlimits={self.countLimits}, count={self.count}, levels={self.initlevel}, levelk={self.levelk})'
 
 # staircase holder class
 class StairHolder:
