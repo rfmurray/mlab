@@ -13,8 +13,8 @@ class Stair:
 
         if levels:
             self.levels = levels
-            if self.initlevel:
-                self.levelk = np.argmin(np.abs(self.levels-self.initlevel))
+            if initlevel:
+                self.levelk = np.argmin(np.abs(np.array(self.levels)-initlevel))
             else:
                 self.levelk = round(len(levels)/2)
             self.initlevel = None
@@ -48,7 +48,7 @@ class Stair:
         if self.levels:
             return f'Stair(countlimits={self.countLimits}, count={self.count}, levels={self.levels}, levelk={self.levelk})'
         else:
-            return f'Stair(countlimits={self.countLimits}, count={self.count}, levels={self.initlevel}, levelk={self.levelk})'
+            return f'Stair(countlimits={self.countLimits}, count={self.count}, initlevel={self.initlevel}, step={self.step}, levelk={self.levelk})'
 
 # staircase holder class
 class StairHolder:
