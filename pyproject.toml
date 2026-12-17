@@ -9,5 +9,5 @@ description = "python package for mlab members"
 readme = "README.md"
 # requires-python = ">=3.8"
 dependencies = [
-    "requests>=2.28.0",  numpy # List any third-party packages your code needs
+    "requests>=2.28.0", "numpy" # List any third-party packages your code needs
 ]
