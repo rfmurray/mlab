@@ -9,5 +9,5 @@ description = "mlab tools"
 readme = "README.md"
 # requires-python = ">=3.8"
 dependencies = [
-    "requests>=2.28.0", "numpy", "scipy", "matplotlib", "pandas"
+    "requests>=2.28.0", "numpy", "scipy", "matplotlib", "pandas", "imageio"
 ]
